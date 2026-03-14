@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "API Polizas - Pruebas",
+    "_postman_id": "polizas-collection-001",
+    "description": "Colección para probar la API de gestión de pólizas (requiere header x-api-key). Variables: baseUrl, apiKey.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar pólizas - todas",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/polizas", "host": ["{{baseUrl}}"], "path": ["polizas"] }
+      }
+    },
+    {
+      "name": "Listar pólizas - filtrar por tipo y estado",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/polizas?tipo=COLECTIVA&estado=VIGENTE", "host": ["{{baseUrl}}"], "path": ["polizas"], "query": [ { "key": "tipo", "value": "COLECTIVA" }, { "key": "estado", "value": "VIGENTE" } ] }
+      }
+    },
+    {
+      "name": "Listar riesgos de póliza (id=1)",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/polizas/1/riesgos", "host": ["{{baseUrl}}"], "path": ["polizas","1","riesgos"] }
+      }
+    },
+    {
+      "name": "Renovar póliza (id=1)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/polizas/1/renovar", "host": ["{{baseUrl}}"], "path": ["polizas","1","renovar"] }
+      }
+    },
+    {
+      "name": "Renovar póliza cancelada (id=3) - esperar 409",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/polizas/3/renovar", "host": ["{{baseUrl}}"], "path": ["polizas","3","renovar"] }
+      }
+    },
+    {
+      "name": "Cancelar póliza (id=2)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/polizas/2/cancelar", "host": ["{{baseUrl}}"], "path": ["polizas","2","cancelar"] }
+      }
+    },
+    {
+      "name": "Agregar riesgo a póliza colectiva (id=2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"descripcion\": \"Nuevo riesgo desde Postman\",\n  \"valorAsegurado\": 5000\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/polizas/2/riesgos", "host": ["{{baseUrl}}"], "path": ["polizas","2","riesgos"] }
+      }
+    },
+    {
+      "name": "Agregar riesgo a póliza individual (id=1) - esperar 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{ \"descripcion\": \"No permitido\", \"valorAsegurado\": 1000 }" },
+        "url": { "raw": "{{baseUrl}}/polizas/1/riesgos", "host": ["{{baseUrl}}"], "path": ["polizas","1","riesgos"] }
+      }
+    },
+    {
+      "name": "Cancelar riesgo (id=1)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/riesgos/1/cancelar", "host": ["{{baseUrl}}"], "path": ["riesgos","1","cancelar"] }
+      }
+    },
+    {
+      "name": "Mock CORE - enviar evento",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{ \"evento\": \"ACTUALIZACION\", \"polizaId\": 555 }" },
+        "url": { "raw": "{{baseUrl}}/core-mock/evento", "host": ["{{baseUrl}}"], "path": ["core-mock","evento"] }
+      }
+    },
+    {
+      "name": "Mock CORE - listar eventos",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+        "url": { "raw": "{{baseUrl}}/core-mock/eventos", "host": ["{{baseUrl}}"], "path": ["core-mock","eventos"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8082" },
+    { "key": "apiKey", "value": "123456" }
+  ]
+}
+
